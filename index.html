@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON METAL WORK | Herrería Residencial de Autor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forge: '#0F1115',
+            steel: '#1C2128',
+            steelLight: '#28303B',
+            celeste: '#7BC8E8',
+            celesteDark: '#4EA5C9',
+            pure: '#F5F7FA',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F1115;
+      color: #F5F7FA;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+    .metal-border {
+      border: 1px solid rgba(123, 200, 232, 0.22);
+    }
+    .metal-card {
+      background: linear-gradient(145deg, #1C2128 0%, #14171D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .metal-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(123, 200, 232, 0.55);
+    }
+    .hero-grid {
+      background-image: linear-gradient(to right, rgba(123, 200, 232, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(123, 200, 232, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-celeste selection:text-forge">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-forge/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <!-- SVG Logo inspirado en el emblema original -->
+        <div class="w-11 h-11 rounded-full bg-celeste p-1 flex items-center justify-center ring-2 ring-white/90 shadow-lg shadow-celeste/20">
+          <svg viewBox="0 0 100 100" class="w-7 h-7 fill-forge" aria-hidden="true">
+            <path d="M50 8 C56 20 62 32 54 48 C65 36 82 32 88 46 C92 56 80 68 68 62 C72 56 72 48 64 48 C59 48 56 54 55 58 L64 58 L64 64 L55 64 C56 72 60 80 68 84 C58 84 53 80 50 92 C47 80 42 84 32 84 C40 80 44 72 45 64 L36 64 L36 58 L45 58 C44 54 41 48 36 48 C28 48 28 56 32 62 C20 68 8 56 12 46 C18 32 35 36 46 48 C38 32 44 20 50 8 Z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-widest text-lg sm:text-xl text-pure block leading-none">IRON METAL WORK</span>
+          <span class="text-[10px] tracking-[0.25em] text-celeste uppercase block mt-1">Herrería Arquitectónica</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#identidad" class="hover:text-celeste transition">Identidad</a>
+        <a href="#catalogo" class="hover:text-celeste transition">Catálogo</a>
+        <a href="#lineas" class="hover:text-celeste transition">Líneas Residenciales</a>
+        <a href="#proceso" class="hover:text-celeste transition">Proceso</a>
+        <a href="#cotizar" class="px-5 py-2.5 rounded-full bg-celeste text-forge font-semibold hover:bg-white transition shadow-lg shadow-celeste/20">
+          Cotizar Proyecto
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg text-gray-300 hover:bg-steel focus:outline-none" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-steel border-b border-white/10 px-6 py-4 space-y-3 text-sm">
+      <a href="#identidad" class="block text-gray-200 hover:text-celeste py-1">Identidad</a>
+      <a href="#catalogo" class="block text-gray-200 hover:text-celeste py-1">Catálogo</a>
+      <a href="#lineas" class="block text-gray-200 hover:text-celeste py-1">Líneas Residenciales</a>
+      <a href="#proceso" class="block text-gray-200 hover:text-celeste py-1">Proceso</a>
+      <a href="#cotizar" class="block text-center mt-2 px-5 py-2.5 rounded-full bg-celeste text-forge font-semibold">Cotizar Proyecto</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative overflow-hidden hero-grid py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-steel metal-border text-xs uppercase tracking-widest text-celeste font-semibold">
+          <span class="w-2 h-2 rounded-full bg-celeste animate-pulse"></span>
+          Seguridad · Diseño · Acabado Industrial
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-pure">
+          Forjamos <span class="text-celeste">seguridad</span> con elegancia arquitectónica.
+        </h1>
+        <p class="text-gray-300 text-lg max-w-2xl leading-relaxed">
+          Diseñamos y fabricamos puertas principales, portones automáticos, verjas perimetrales, barandales y estructuras de acero a medida para viviendas de <strong class="text-pure">clase media y alta gama</strong>.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#cotizar" class="px-7 py-3.5 rounded-full bg-celeste text-forge font-bold hover:bg-white transition shadow-lg shadow-celeste/20">
+            Solicitar Presupuesto
+          </a>
+          <a href="#catalogo" class="px-7 py-3.5 rounded-full bg-steel text-pure font-semibold border border-white/15 hover:border-celeste transition">
+            Explorar Catálogo
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-lg">
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-celeste">+15</p>
+            <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Años en forja</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-pure">100%</p>
+            <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">A medida</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl sm:text-3xl font-bold text-celeste">5 Años</p>
+            <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Garantía</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Hero Illustration -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-2xl bg-steel p-6 metal-border shadow-2xl">
+          <svg viewBox="0 0 400 440" class="w-full h-auto rounded-xl bg-forge" role="img" aria-label="Ilustración arquitectónica de portón y puerta de herrería">
+            <!-- Marco exterior -->
+            <rect x="30" y="25" width="340" height="390" rx="4" fill="none" stroke="#7BC8E8" stroke-width="3" opacity="0.7"/>
+            <!-- Hojas de puerta doble -->
+            <rect x="52" y="45" width="142" height="350" fill="#181C23" stroke="#7BC8E8" stroke-width="2"/>
+            <rect x="206" y="45" width="142" height="350" fill="#181C23" stroke="#7BC8E8" stroke-width="2"/>
+            <!-- Líneas verticales de forja -->
+            <g stroke="#2F3B4A" stroke-width="2">
+              <line x1="80" y1="55" x2="80" y2="385"/>
+              <line x1="108" y1="55" x2="108" y2="385"/>
+              <line x1="136" y1="55" x2="136" y2="385"/>
+              <line x1="164" y1="55" x2="164" y2="385"/>
+              <line x1="236" y1="55" x2="236" y2="385"/>
+              <line x1="264" y1="55" x2="264" y2="385"/>
+              <line x1="292" y1="55" x2="292" y2="385"/>
+              <line x1="320" y1="55" x2="320" y2="385"/>
+            </g>
+            <!-- Paneles decorativos geométricos -->
+            <path d="M70 110 L176 110 L176 230 L70 230 Z" fill="none" stroke="#7BC8E8" stroke-width="1.5" opacity="0.5"/>
+            <path d="M224 110 L330 110 L330 230 L224 230 Z" fill="none" stroke="#7BC8E8" stroke-width="1.5" opacity="0.5"/>
+            <!-- Manijas -->
+            <rect x="178" y="195" width="8" height="65" rx="3" fill="#7BC8E8"/>
+            <rect x="214" y="195" width="8" height="65" rx="3" fill="#7BC8E8"/>
+            <!-- Emblema central -->
+            <circle cx="200" cy="170" r="24" fill="#0F1115" stroke="#7BC8E8" stroke-width="2"/>
+            <path d="M200 152 C203 158 206 164 202 170 C207 165 215 163 218 169 C220 174 214 179 209 177 C210 174 210 170 207 170 C204 170 203 173 202 175 L206 175 L206 178 L202 178 C203 181 205 185 208 187 C204 187 201 185 200 190 C199 185 196 187 192 187 C195 185 197 181 198 178 L194 178 L194 175 L198 175 C197 173 196 170 193 170 C190 170 190 174 191 177 C186 179 180 174 182 169 C185 163 193 165 198 170 C194 164 197 158 200 152 Z" fill="#7BC8E8"/>
+          </svg>
+          <div class="mt-4 flex items-center justify-between text-xs text-gray-400">
+            <span>Modelo Signature · Serie Alta Gama</span>
+            <span class="text-celeste font-semibold">Acero + Pintura Electrostática</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilares de Identidad -->
+  <section id="identidad" class="py-20 bg-steel/40 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-celeste text-xs uppercase tracking-[0.25em] font-semibold">Identidad de Marca</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Precisión técnica, carácter atemporal</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="metal-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-celeste/15 border border-celeste/30 flex items-center justify-center text-celeste mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Seguridad Estructural</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Perfiles calibrados, soldadura TIG/MIG certificada y cerraduras multipunto diseñadas para proteger su hogar sin sacrificar estética.</p>
+        </div>
+        <div class="metal-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-celeste/15 border border-celeste/30 flex items-center justify-center text-celeste mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Acabado Anticorrosivo</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Tratamiento anticorrosivo industrial y pintura electrostática al horno (negro mate, bronce, grafito o celeste metálico) resistente a la intemperie.</p>
+        </div>
+        <div class="metal-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl bg-celeste/15 border border-celeste/30 flex items-center justify-center text-celeste mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-2">Diseño a Medida</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Cada puerta, verja o barandal se modela respetando la fachada, proporciones y estilo arquitectónico de su residencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo Interactivo -->
+  <section id="catalogo" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-celeste text-xs uppercase tracking-[0.25em] font-semibold">Portafolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Catálogo de Soluciones</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="catalogFilters">
+          <button data-filter="todos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-celeste text-forge">Todos</button>
+          <button data-filter="puertas" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-steel text-gray-300 hover:text-pure border border-white/10">Puertas</button>
+          <button data-filter="verjas" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-steel text-gray-300 hover:text-pure border border-white/10">Verjas y Portones</button>
+          <button data-filter="estructuras" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-steel text-gray-300 hover:text-pure border border-white/10">Barandales y Pérgolas</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="catalogGrid">
+        <!-- Item 1 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="puertas">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-44 h-40">
+              <rect x="45" y="10" width="130" height="160" fill="#181C23" stroke="#7BC8E8" stroke-width="2.5"/>
+              <line x1="65" y1="22" x2="155" y2="22" stroke="#7BC8E8" stroke-width="1.5" opacity="0.6"/>
+              <rect x="75" y="38" width="70" height="60" fill="none" stroke="#7BC8E8" stroke-width="1.5"/>
+              <line x1="75" y1="68" x2="145" y2="68" stroke="#7BC8E8" stroke-width="1"/>
+              <line x1="110" y1="38" x2="110" y2="98" stroke="#7BC8E8" stroke-width="1"/>
+              <rect x="158" y="88" width="6" height="32" rx="2" fill="#7BC8E8"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Puertas · Alta Gama</span>
+            <h3 class="font-display text-xl font-bold mt-1">Puerta Pivotante Imperial</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Hoja de gran formato en acero con detalles en vidrio templado y cerradura inteligente.</p>
+            <button onclick="selectProduct('Puerta Pivotante Imperial')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="verjas">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-48 h-40">
+              <rect x="15" y="35" width="190" height="115" fill="none" stroke="#7BC8E8" stroke-width="2.5"/>
+              <g stroke="#7BC8E8" stroke-width="2" opacity="0.8">
+                <line x1="35" y1="35" x2="35" y2="150"/>
+                <line x1="55" y1="35" x2="55" y2="150"/>
+                <line x1="75" y1="35" x2="75" y2="150"/>
+                <line x1="95" y1="35" x2="95" y2="150"/>
+                <line x1="115" y1="35" x2="115" y2="150"/>
+                <line x1="135" y1="35" x2="135" y2="150"/>
+                <line x1="155" y1="35" x2="155" y2="150"/>
+                <line x1="175" y1="35" x2="175" y2="150"/>
+                <line x1="190" y1="35" x2="190" y2="150"/>
+              </g>
+              <line x1="15" y1="70" x2="205" y2="70" stroke="#F5F7FA" stroke-width="1.5" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Verjas · Clase Media</span>
+            <h3 class="font-display text-xl font-bold mt-1">Verja Perimetral Moderna</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Diseño lineal minimalista de barrotes verticales con base reforzada y máxima visibilidad.</p>
+            <button onclick="selectProduct('Verja Perimetral Moderna')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="verjas">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-48 h-40">
+              <rect x="15" y="40" width="190" height="105" fill="#181C23" stroke="#7BC8E8" stroke-width="2.5"/>
+              <line x1="110" y1="40" x2="110" y2="145" stroke="#7BC8E8" stroke-width="2"/>
+              <line x1="15" y1="65" x2="205" y2="65" stroke="#2F3B4A" stroke-width="6"/>
+              <line x1="15" y1="92" x2="205" y2="92" stroke="#2F3B4A" stroke-width="6"/>
+              <line x1="15" y1="119" x2="205" y2="119" stroke="#2F3B4A" stroke-width="6"/>
+              <circle cx="110" cy="92" r="10" fill="#0F1115" stroke="#7BC8E8" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Portones · Alta Gama</span>
+            <h3 class="font-display text-xl font-bold mt-1">Portón Corredizo Automático</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Estructura motorizada de lamas horizontales para privacidad total y acceso controlado.</p>
+            <button onclick="selectProduct('Portón Corredizo Automático')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="estructuras">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-48 h-40">
+              <line x1="20" y1="145" x2="200" y2="45" stroke="#7BC8E8" stroke-width="3"/>
+              <line x1="20" y1="115" x2="200" y2="15" stroke="#F5F7FA" stroke-width="2.5"/>
+              <line x1="50" y1="98" x2="50" y2="128" stroke="#7BC8E8" stroke-width="2"/>
+              <line x1="90" y1="76" x2="90" y2="106" stroke="#7BC8E8" stroke-width="2"/>
+              <line x1="130" y1="54" x2="130" y2="84" stroke="#7BC8E8" stroke-width="2"/>
+              <line x1="170" y1="32" x2="170" y2="62" stroke="#7BC8E8" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Barandales · Ambos</span>
+            <h3 class="font-display text-xl font-bold mt-1">Barandal de Escalera Minimal</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Pasamanos ergonómicos en acero negro mate con anclajes ocultos o combinados con madera.</p>
+            <button onclick="selectProduct('Barandal de Escalera Minimal')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="puertas">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-44 h-40">
+              <rect x="45" y="15" width="130" height="150" fill="#181C23" stroke="#7BC8E8" stroke-width="2"/>
+              <path d="M65 35 L155 35 L155 145 L65 145 Z" fill="none" stroke="#7BC8E8" stroke-width="1.5" opacity="0.6"/>
+              <line x1="65" y1="62" x2="155" y2="62" stroke="#7BC8E8" stroke-width="1.5" opacity="0.6"/>
+              <line x1="65" y1="90" x2="155" y2="90" stroke="#7BC8E8" stroke-width="1.5" opacity="0.6"/>
+              <line x1="65" y1="118" x2="155" y2="118" stroke="#7BC8E8" stroke-width="1.5" opacity="0.6"/>
+              <circle cx="145" cy="90" r="4" fill="#7BC8E8"/>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Puertas · Clase Media</span>
+            <h3 class="font-display text-xl font-bold mt-1">Puerta de Seguridad Clásica</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Excelente relación calidad-inversión con marco reforzado y cerradura multipunto.</p>
+            <button onclick="selectProduct('Puerta de Seguridad Clásica')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 6 -->
+        <article class="catalog-item metal-card rounded-2xl overflow-hidden flex flex-col" data-category="estructuras">
+          <div class="bg-forge p-6 border-b border-white/5 flex items-center justify-center h-52">
+            <svg viewBox="0 0 220 180" class="w-48 h-40">
+              <line x1="20" y1="45" x2="200" y2="45" stroke="#7BC8E8" stroke-width="3"/>
+              <line x1="35" y1="45" x2="35" y2="155" stroke="#7BC8E8" stroke-width="3"/>
+              <line x1="185" y1="45" x2="185" y2="155" stroke="#7BC8E8" stroke-width="3"/>
+              <g stroke="#F5F7FA" stroke-width="1.5" opacity="0.6">
+                <line x1="50" y1="35" x2="50" y2="55"/>
+                <line x1="75" y1="35" x2="75" y2="55"/>
+                <line x1="100" y1="35" x2="100" y2="55"/>
+                <line x1="125" y1="35" x2="125" y2="55"/>
+                <line x1="150" y1="35" x2="150" y2="55"/>
+                <line x1="170" y1="35" x2="170" y2="55"/>
+              </g>
+            </svg>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-widest text-celeste font-semibold">Estructuras · Alta Gama</span>
+            <h3 class="font-display text-xl font-bold mt-1">Pérgola de Terraza en Acero</h3>
+            <p class="text-gray-400 text-sm mt-2 flex-1">Cobertura exterior elegante lista para policarbonato arquitectónico, vidrio o sombra parcial.</p>
+            <button onclick="selectProduct('Pérgola de Terraza en Acero')" class="mt-5 w-full py-2.5 rounded-lg bg-steelLight hover:bg-celeste hover:text-forge text-sm font-semibold transition">
+              Cotizar este modelo
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparativa de Líneas Residenciales -->
+  <section id="lineas" class="py-20 bg-steel/40 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-celeste text-xs uppercase tracking-[0.25em] font-semibold">Segmentos</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Líneas Residenciales</h2>
+        <p class="text-gray-400 text-sm mt-3">Soluciones adaptadas al presupuesto, nivel de seguridad y arquitectura de cada vivienda.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="metal-card rounded-2xl p-8 border-t-4 border-t-gray-400">
+          <h3 class="font-display text-2xl font-bold text-pure">Línea Residencial (Clase Media)</h3>
+          <p class="text-sm text-gray-400 mt-1">Durabilidad, estética limpia y protección confiable.</p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Perfiles de acero estructural calibrado</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Base anticorrosiva + pintura esmalte o electrostática</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Cerraduras de seguridad estándar o multipunto</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Verjas perimetrales, puertas y protectores de ventana</li>
+          </ul>
+          <a href="#cotizar" onclick="selectProduct('Línea Residencial (Clase Media)')" class="mt-8 block text-center py-3 rounded-xl bg-steelLight hover:bg-white hover:text-forge font-semibold text-sm transition">
+            Cotizar Línea Residencial
+          </a>
+        </div>
+
+        <div class="metal-card rounded-2xl p-8 border-t-4 border-t-celeste ring-1 ring-celeste/30">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl font-bold text-pure">Línea Signature (Alta Gama)</h3>
+            <span class="px-2.5 py-1 rounded-full bg-celeste/15 text-celeste text-[10px] font-bold uppercase tracking-wider">Exclusivo</span>
+          </div>
+          <p class="text-sm text-gray-400 mt-1">Diseño arquitectónico de autor e integración tecnológica.</p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-300">
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Diseño 3D personalizado previo a fabricación</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Combinación de acero con madera noble o vidrio templado</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Automatización de portones y cerraduras digitales</li>
+            <li class="flex items-center gap-3"><span class="text-celeste">✓</span> Pintura electrostática al horno de grado exterior</li>
+          </ul>
+          <a href="#cotizar" onclick="selectProduct('Línea Signature (Alta Gama)')" class="mt-8 block text-center py-3 rounded-xl bg-celeste text-forge hover:bg-white font-bold text-sm transition">
+            Cotizar Línea Signature
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso de Trabajo -->
+  <section id="proceso" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-celeste text-xs uppercase tracking-[0.25em] font-semibold">Metodología</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">De la idea a la instalación</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-steel/60 border border-white/5">
+          <span class="font-display text-3xl font-bold text-celeste/80">01</span>
+          <h3 class="font-bold mt-3">Visita y Medición</h3>
+          <p class="text-sm text-gray-400 mt-2">Evaluamos el espacio, requerimientos de seguridad y estilo de la fachada.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-steel/60 border border-white/5">
+          <span class="font-display text-3xl font-bold text-celeste/80">02</span>
+          <h3 class="font-bold mt-3">Diseño y Cotización</h3>
+          <p class="text-sm text-gray-400 mt-2">Presentamos propuesta visual, materiales exactos, tiempo y presupuesto cerrado.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-steel/60 border border-white/5">
+          <span class="font-display text-3xl font-bold text-celeste/80">03</span>
+          <h3 class="font-bold mt-3">Forja y Acabado</h3>
+          <p class="text-sm text-gray-400 mt-2">Fabricación en taller con control de calidad, soldadura fina y curado de pintura.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-steel/60 border border-white/5">
+          <span class="font-display text-3xl font-bold text-celeste/80">04</span>
+          <h3 class="font-bold mt-3">Instalación y Garantía</h3>
+          <p class="text-sm text-gray-400 mt-2">Montaje limpio, calibración de herrajes y entrega con garantía escrita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulario de Cotización -->
+  <section id="cotizar" class="py-20 bg-steel/40 border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="metal-card rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div class="text-center mb-10">
+          <span class="text-celeste text-xs uppercase tracking-[0.25em] font-semibold">Contacto Directo</span>
+          <h2 class="font-display text-3xl font-bold mt-2">Solicita tu Cotización</h2>
+          <p class="text-gray-400 text-sm mt-2">Cuéntanos sobre tu proyecto residencial y te responderemos con una estimación profesional.</p>
+        </div>
+
+        <form id="quoteForm" class="space-y-6">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="nombre" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Nombre completo *</label>
+              <input type="text" id="nombre" required class="w-full px-4 py-3 rounded-xl bg-forge border border-white/15 focus:border-celeste focus:outline-none text-sm text-pure" placeholder="Ej. Carlos Mendoza">
+            </div>
+            <div>
+              <label for="telefono" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" required class="w-full px-4 py-3 rounded-xl bg-forge border border-white/15 focus:border-celeste focus:outline-none text-sm text-pure" placeholder="+507 6000-0000">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="producto" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Proyecto / Modelo de interés</label>
+              <input type="text" id="producto" class="w-full px-4 py-3 rounded-xl bg-forge border border-white/15 focus:border-celeste focus:outline-none text-sm text-pure" placeholder="Puerta principal, verja, portón...">
+            </div>
+            <div>
+              <label for="segmento" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Línea deseada</label>
+              <select id="segmento" class="w-full px-4 py-3 rounded-xl bg-forge border border-white/15 focus:border-celeste focus:outline-none text-sm text-pure">
+                <option value="Residencial (Clase Media)">Línea Residencial (Clase Media)</option>
+                <option value="Signature (Alta Gama)">Línea Signature (Alta Gama)</option>
+                <option value="Asesoría">Necesito asesoría</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="detalles" class="block text-xs uppercase tracking-wider text-gray-300 mb-2">Detalles y medidas aproximadas</label>
+            <textarea id="detalles" rows="4" class="w-full px-4 py-3 rounded-xl bg-forge border border-white/15 focus:border-celeste focus:outline-none text-sm text-pure" placeholder="Indica ubicación aproximada, medidas o estilo preferido..."></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-celeste text-forge font-bold uppercase tracking-wider text-sm hover:bg-white transition shadow-lg shadow-celeste/20">
+            Enviar Solicitud de Cotización
+          </button>
+
+          <div id="formMessage" class="hidden p-4 rounded-xl bg-celeste/15 border border-celeste/40 text-celeste text-sm text-center font-medium"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forge border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-pure tracking-widest">IRON METAL WORK</span>
+        <span>· Herrería Arquitectónica Residencial</span>
+      </div>
+      <p>© <span id="year"></span> IRON METAL WORK. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Catalog Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const catalogItems = document.querySelectorAll('.catalog-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-celeste', 'text-forge');
+          b.classList.add('bg-steel', 'text-gray-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('bg-celeste', 'text-forge');
+        btn.classList.remove('bg-steel', 'text-gray-300', 'border', 'border-white/10');
+
+        catalogItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'todos' || category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Pre-fill product in Quote Form
+    function selectProduct(name) {
+      const input = document.getElementById('producto');
+      input.value = name;
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+      input.focus();
+    }
+
+    // Quote Form Submission
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const producto = document.getElementById('producto').value.trim() || 'tu proyecto';
+      const msg = document.getElementById('formMessage');
+      msg.textContent = `¡Gracias, ${nombre}! Hemos recibido tu solicitud para ${producto}. Nuestro equipo te contactará pronto.`;
+      msg.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
